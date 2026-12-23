@@ -1,0 +1,105 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Simple near-resolvable designs on q² + 1 points for all odd prime powers q"
+  description: >-
+    For every odd prime power q, we prove the existence of a simple near-resolvable
+    2-(q² + 1, q, q − 1) design. There are q² + 1 players and as many rounds.
+    Each player rests once. Each round partitions all other players into q groups
+    of q. Each pair shares a group exactly q − 1 times and no group repeats.
+    The second theorem gives the case of 290 players with groups of 17 and
+    16 meetings per pair. The proof constructs perpendicular planes using two
+    quadratic field extensions and establishes all counts in Lean.
+  authors: ["Christopher Nelson"]
+  responsible_maintainers: ["Christopher Nelson"]
+  license: "MIT"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05B05", "51E20"]
+
+sources:
+  - title: "Simple near-resolvable designs on q² + 1 points for all odd prime powers q"
+    type: original-proof
+    relationship: other
+    location: "README.md, How the proof works, and the Lean development in this repository"
+    note: >-
+      This repository presents the project's own construction and full proof.
+      Earlier literature asserted existence. No claim of historical priority is made.
+  - title: "Existence of near resolvable (v, k, k − 1) BIBDs with k ∈ {9, 12, 16}"
+    authors: ["R. Julian R. Abel"]
+    type: paper
+    id: "https://ajc.maths.uq.edu.au/pdf/67/ajc_v67_p025.pdf"
+    location: "Australasian Journal of Combinatorics 67(1) (2017), 25–45, pp. 25–26"
+    relationship: background
+    note: >-
+      Defines near resolvability, reports the error in the earlier general proof,
+      and identifies both the 82-player and 290-player cases as unknown in 2017.
+      The construction here is independent.
+
+status:
+  scope: >-
+    All odd prime powers and the explicit specialization q = 17.
+    No priority, uniqueness or intersection bound beyond simplicity is claimed.
+    No external schedule files are assumed or verified.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "NRB.odd_prime_power"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "NRB.players290"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: autonomous
+      models: ["gpt-6.3-astra"]
+      framework: "Multitude"
+      tool_setup: >-
+        Found the construction, checked examples, wrote the mathematical argument,
+        developed the Lean proofs and prepared the repository and documentation.
+    - method: autonomous
+      models: ["gemini-4-neon"]
+      framework: "Multitude"
+      tool_setup: >-
+        Independently checked the mathematical proof and reconstructed and tested
+        finite examples before the Lean formalization.
+  notes: >-
+    Christopher Nelson runs Multitude and is the human author and responsible
+    maintainer. The models carried out the mathematical work and formalization
+    without step-by-step human direction.
+
+fidelity:
+  divergences: >-
+    We require distinct blocks. The round indexed by each point omits that point.
+    For these parameters this is the near resolution into classes missing one
+    point each. The proof uses a coordinate chart and upper bounds with double
+    counting to give the full result independently of the earlier disputed proof.
+
+review:
+  status: self-assessed
+  notes: >-
+    The mathematical argument received a separate model check before formalization.
+    The writer checked the Lean solution locally. No person has reviewed the proof.
+
+alignment:
+  namespace: "NRB"
+  statements:
+    - source: "README.md, opening statement"
+      lean: "NRB.odd_prime_power"
+      module: "Solution"
+      status: "proved"
+      note: "Every odd prime power q gives a simple design on q² + 1 players."
+    - source: "README.md, 290-player example"
+      lean: "NRB.players290"
+      module: "Solution"
+      status: "proved"
+      note: "Specialization to q = 17."
