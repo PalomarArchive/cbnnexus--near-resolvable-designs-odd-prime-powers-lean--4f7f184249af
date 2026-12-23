@@ -94,6 +94,15 @@ Christopher Nelson (Multitude Observatory - Multipass AI LLC,
 and maintainer. Multitude ran the research autonomously. GPT-6.3 Astra
 found the construction and wrote the Lean development and documentation.
 Gemini 4 Neon independently checked the mathematical argument and tested
-finite examples before formalization. No person has reviewed the proof.
+finite examples before formalization. Claude Fable 5.2, which wrote none
+of the Lean code, audited the package on 23 December 2026. It compared
+`NRB.ExistsDesign` and both theorems with the definition of near
+resolvability and the open cases in Abel's paper, searched the Lean
+sources for ways around the kernel, and rebuilt the proof from a fresh
+clone on another machine. There the build, Lean's kernel checker and
+Lean's comparator accepted it, and six deliberately damaged copies were
+refused, two by the build and four by the comparator. It changed only
+this section and the review entries of the metadata. No person has
+reviewed the proof.
 See [formalization.yaml](formalization.yaml) for the model identifiers
 and review status.

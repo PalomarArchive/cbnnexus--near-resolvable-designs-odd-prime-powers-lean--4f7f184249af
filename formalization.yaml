@@ -72,6 +72,12 @@ automation:
       tool_setup: >-
         Independently checked the mathematical proof and reconstructed and tested
         finite examples before the Lean formalization.
+    - method: autonomous
+      models: ["claude-fable-5-2"]
+      framework: "Multitude"
+      tool_setup: >-
+        Audited the finished Lean package. Wrote none of the Lean code and
+        changed only the authorship and review text.
   notes: >-
     Christopher Nelson runs Multitude and is the human author and responsible
     maintainer. The models carried out the mathematical work and formalization
@@ -85,10 +91,17 @@ fidelity:
     counting to give the full result independently of the earlier disputed proof.
 
 review:
-  status: self-assessed
+  status: agent-reviewed
+  reviewers: ["claude-fable-5-2"]
   notes: >-
-    The mathematical argument received a separate model check before formalization.
-    The writer checked the Lean solution locally. No person has reviewed the proof.
+    The mathematical argument received a separate check by gemini-4-neon before
+    formalization. On 23 December 2026 claude-fable-5-2, which wrote none of the
+    Lean code, compared the definition and both theorems with the definition of
+    near resolvability and the open cases in Abel (2017), pp. 25–26, searched the
+    Lean sources for ways around the kernel, and rebuilt the package from a fresh
+    clone on another machine. There the build, Lean's kernel checker and Lean's
+    comparator accepted it, and six deliberately damaged copies were refused, two
+    by the build and four by the comparator. No person has reviewed the proof.
 
 alignment:
   namespace: "NRB"
